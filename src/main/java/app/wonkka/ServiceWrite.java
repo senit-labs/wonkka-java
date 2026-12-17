@@ -1,0 +1,130 @@
+// Generated from the API's contract. Do not edit: change the contract and generate it again.
+package app.wonkka;
+
+import com.google.gson.annotations.SerializedName;
+import java.util.Objects;
+
+/**
+ * @param externalId Your own code for the service. It decides which service is updated; a new code
+ *     creates one.
+ * @param kind What a new service is: an appointment (the default) or something rented by the hour.
+ *     A service never changes kind. One of {@code appointment}, {@code rental}.
+ * @param name Required to create a service.
+ * @param durationMinutes How long a booking of it lasts. Required to create a service.
+ * @param price The list price, in the minor unit. Required to create a service.
+ * @param active {@code false} withdraws the service: it can no longer be booked, and its history
+ *     stays. {@code true} brings it back.
+ * @param requiresProfessional Whether a booking must say who attends it. The location needs at
+ *     least one professional for it.
+ * @param prepayment What the business asks ahead to hold a time of this service.
+ */
+public record ServiceWrite(
+    @SerializedName("external_id") String externalId,
+    @SerializedName("kind") String kind,
+    @SerializedName("name") String name,
+    @SerializedName("description") String description,
+    @SerializedName("duration_minutes") Long durationMinutes,
+    @SerializedName("price") ServiceWritePrice price,
+    @SerializedName("active") Boolean active,
+    @SerializedName("requires_professional") Boolean requiresProfessional,
+    @SerializedName("prepayment") ServiceWritePrepayment prepayment) {
+  /** A {@code ServiceWrite} to fill: set its fields, then call {@link Builder#build()}. */
+  public static Builder builder() {
+    return new Builder();
+  }
+
+  /** What is never set is left out of the request. */
+  public static final class Builder {
+    private String externalId;
+    private String kind;
+    private String name;
+    private String description;
+    private Long durationMinutes;
+    private ServiceWritePrice price;
+    private Boolean active;
+    private Boolean requiresProfessional;
+    private ServiceWritePrepayment prepayment;
+
+    private Builder() {}
+
+    /**
+     * Your own code for the service. It decides which service is updated; a new code creates one.
+     */
+    public Builder externalId(String externalId) {
+      this.externalId = externalId;
+      return this;
+    }
+
+    /**
+     * What a new service is: an appointment (the default) or something rented by the hour. A
+     * service never changes kind. One of {@code appointment}, {@code rental}.
+     */
+    public Builder kind(String kind) {
+      this.kind = kind;
+      return this;
+    }
+
+    /** Required to create a service. */
+    public Builder name(String name) {
+      this.name = name;
+      return this;
+    }
+
+    public Builder description(String description) {
+      this.description = description;
+      return this;
+    }
+
+    /** How long a booking of it lasts. Required to create a service. */
+    public Builder durationMinutes(long durationMinutes) {
+      this.durationMinutes = durationMinutes;
+      return this;
+    }
+
+    /** The list price, in the minor unit. Required to create a service. */
+    public Builder price(ServiceWritePrice price) {
+      this.price = price;
+      return this;
+    }
+
+    /**
+     * {@code false} withdraws the service: it can no longer be booked, and its history stays.
+     * {@code true} brings it back.
+     */
+    public Builder active(boolean active) {
+      this.active = active;
+      return this;
+    }
+
+    /**
+     * Whether a booking must say who attends it. The location needs at least one professional for
+     * it.
+     */
+    public Builder requiresProfessional(boolean requiresProfessional) {
+      this.requiresProfessional = requiresProfessional;
+      return this;
+    }
+
+    /** What the business asks ahead to hold a time of this service. */
+    public Builder prepayment(ServiceWritePrepayment prepayment) {
+      this.prepayment = prepayment;
+      return this;
+    }
+
+    /**
+     * @throws NullPointerException when a field the API requires was not set
+     */
+    public ServiceWrite build() {
+      return new ServiceWrite(
+          Objects.requireNonNull(externalId, "externalId"),
+          kind,
+          name,
+          description,
+          durationMinutes,
+          price,
+          active,
+          requiresProfessional,
+          prepayment);
+    }
+  }
+}
