@@ -28,6 +28,7 @@ public final class Wonkka {
   private final ProductsResource products;
   private final DiscountsResource discounts;
   private final CustomersResource customers;
+  private final RecordsResource records;
   private final ConversationsResource conversations;
   private final SurveysResource surveys;
   private final AssistantResource assistant;
@@ -65,6 +66,7 @@ public final class Wonkka {
     this.products = new ProductsResource(transport);
     this.discounts = new DiscountsResource(transport);
     this.customers = new CustomersResource(transport);
+    this.records = new RecordsResource(transport);
     this.conversations = new ConversationsResource(transport);
     this.surveys = new SurveysResource(transport);
     this.assistant = new AssistantResource(transport);
@@ -152,6 +154,10 @@ public final class Wonkka {
 
   public CustomersResource customers() {
     return customers;
+  }
+
+  public RecordsResource records() {
+    return records;
   }
 
   public ConversationsResource conversations() {
@@ -559,6 +565,65 @@ public final class Wonkka {
     }
   }
 
+  /** {@code wonkka.records()}. */
+  public static final class RecordsResource {
+    private final Transport transport;
+
+    private RecordsResource(Transport transport) {
+      this.transport = transport;
+    }
+
+    /** List record types. */
+    public RecordTypeList listTypes(RecordsListTypesParams params) {
+      return transport.request(
+          "GET", "/record-types", params.toQuery(), null, RecordTypeList.class);
+    }
+
+    /** List record types. */
+    public RecordTypeList listTypes() {
+      return listTypes(new RecordsListTypesParams());
+    }
+
+    /** Retrieve how a customer stands with their records. */
+    public CustomerRecordStanding retrieveCustomerStanding(String id, RecordsRetrieveCustomerStandingParams params) {
+      return transport.request(
+          "GET", "/customers/" + Transport.pathId(id) + "/record-standing", params.toQuery(), null, CustomerRecordStanding.class);
+    }
+
+    /** Retrieve how a customer stands with their records. */
+    public CustomerRecordStanding retrieveCustomerStanding(String id) {
+      return retrieveCustomerStanding(id, new RecordsRetrieveCustomerStandingParams());
+    }
+
+    /** List a customer's records. */
+    public CustomerRecordList listCustomer(String id, RecordsListCustomerParams params) {
+      return transport.request(
+          "GET", "/customers/" + Transport.pathId(id) + "/records", params.toQuery(), null, CustomerRecordList.class);
+    }
+
+    /** List a customer's records. */
+    public CustomerRecordList listCustomer(String id) {
+      return listCustomer(id, new RecordsListCustomerParams());
+    }
+
+    /** Ask a customer for a record. */
+    public RecordRequest createRequest(RecordRequestCreate body, RecordsCreateRequestParams params) {
+      return transport.request(
+          "POST", "/record-requests", params.toQuery(), body, RecordRequest.class);
+    }
+
+    /** Ask a customer for a record. */
+    public RecordRequest createRequest(RecordRequestCreate body) {
+      return createRequest(body, new RecordsCreateRequestParams());
+    }
+
+    /** Cancel a record request. */
+    public RecordRequest cancelRequest(String id, CancelRecordRequestBody body) {
+      return transport.request(
+          "POST", "/record-requests/" + Transport.pathId(id) + "/cancel", null, body, RecordRequest.class);
+    }
+  }
+
   /** {@code wonkka.conversations()}. */
   public static final class ConversationsResource {
     private final Transport transport;
@@ -845,6 +910,18 @@ public final class Wonkka {
     /** Create several bookings. */
     public BookingGroup createGroup(BookingGroupCreate body) {
       return createGroup(body, new BookingsCreateGroupParams());
+    }
+
+    /** Preview repeating a booking. */
+    public BookingRepeatPreview previewRepeat(String id, BookingRepeatPreviewCreate body) {
+      return transport.request(
+          "POST", "/bookings/" + Transport.pathId(id) + "/repeat/preview", null, body, BookingRepeatPreview.class);
+    }
+
+    /** Repeat a booking. */
+    public BookingRepeat repeat(String id, BookingRepeatCreate body) {
+      return transport.request(
+          "POST", "/bookings/" + Transport.pathId(id) + "/repeat", null, body, BookingRepeat.class);
     }
 
     /** Reschedule a booking. */

@@ -19,20 +19,20 @@ import com.google.gson.annotations.SerializedName;
  *     check_in.created}, {@code work_order.created}, {@code work_order.updated}, {@code
  *     asset.created}, {@code asset.updated}, {@code service.created}, {@code service.updated},
  *     {@code professional.created}, {@code professional.updated}, {@code block.created}, {@code
- *     block.deleted}, {@code customer.created}, {@code customer.updated}, {@code
- *     conversation.handoff_requested}, {@code conversation.resolved}, {@code message.received},
- *     {@code survey.responded}, {@code payment.created}, {@code payment.paid}, {@code
- *     payment.failed}, {@code payment.expired}, {@code payment.canceled}, {@code payment.refunded},
- *     {@code payment.review_required}, {@code payment.disputed}, {@code invoice.issued}, {@code
- *     credit_note.issued}.
+ *     block.deleted}, {@code customer.created}, {@code customer.updated}, {@code record.completed},
+ *     {@code conversation.handoff_requested}, {@code conversation.resolved}, {@code
+ *     message.received}, {@code survey.responded}, {@code payment.created}, {@code payment.paid},
+ *     {@code payment.failed}, {@code payment.expired}, {@code payment.canceled}, {@code
+ *     payment.refunded}, {@code payment.review_required}, {@code payment.disputed}, {@code
+ *     invoice.issued}, {@code credit_note.issued}.
  * @param createdAt A moment in UTC, in ISO 8601.
  * @param data What the event is about as it is now, told apart by its {@code object}: an order, a
  *     location's order settings, a product, a booking, a service, a professional, a block, a class
- *     session, an enrollment, a membership, a check-in, a customer, a conversation, a message, a
- *     survey response, a payment, an invoice, a work order or an asset (a credit note is an invoice
- *     with {@code kind: credit_note}). Null when it no longer exists, except a removed block, which
- *     is sent as it was, and a deleted product, which is sent as its {@code id} with {@code
- *     deleted: true}.
+ *     session, an enrollment, a membership, a check-in, a customer, a customer record, a
+ *     conversation, a message, a survey response, a payment, an invoice, a work order or an asset
+ *     (a credit note is an invoice with {@code kind: credit_note}). Null when it no longer exists,
+ *     except a removed block, which is sent as it was, and a deleted product, which is sent as its
+ *     {@code id} with {@code deleted: true}.
  */
 public record Event(
     @SerializedName("id") String id,

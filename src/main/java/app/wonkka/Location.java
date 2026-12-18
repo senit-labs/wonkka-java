@@ -22,9 +22,9 @@ import java.util.List;
  * @param modules What the location has switched on that the owner's plan includes. An endpoint of a
  *     module that is off here answers with its {@code *.not_enabled} error. One of {@code
  *     reservations}, {@code rentals}, {@code classes}, {@code memberships}, {@code access}, {@code
- *     commerce}, {@code counter}, {@code work_orders}, {@code payments}, {@code staff}, {@code
- *     resources}, {@code analytics}, {@code advanced_catalog}, {@code satisfaction_surveys}, {@code
- *     automatic_printing}, {@code electronic_invoicing}.
+ *     commerce}, {@code counter}, {@code work_orders}, {@code records}, {@code payments}, {@code
+ *     staff}, {@code resources}, {@code analytics}, {@code advanced_catalog}, {@code
+ *     satisfaction_surveys}, {@code automatic_printing}, {@code electronic_invoicing}.
  * @param createdAt A moment in UTC, in ISO 8601.
  */
 public record Location(

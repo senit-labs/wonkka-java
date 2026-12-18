@@ -28,16 +28,18 @@ import java.util.List;
  *     memberships.not_enabled}, {@code membership.cannot_pause}, {@code membership.cannot_resume},
  *     {@code membership.cannot_renew}, {@code membership.schedule_rejected}, {@code
  *     membership.benefit_rejected}, {@code class.cannot_cancel}, {@code enrollment.cannot_move},
- *     {@code enrollment.attendance_rejected}, {@code access.not_enabled}, {@code
- *     access_check.not_found}, {@code check_in.rejected}, {@code booking.not_found}, {@code
- *     order.cannot_move}, {@code order.changed}, {@code order.rejected}, {@code
- *     order.cannot_change}, {@code order.payment_rejected}, {@code payments.not_enabled}, {@code
- *     api_key.owner_missing}, {@code webhook.invalid_url}, {@code webhook_endpoint.not_found},
- *     {@code webhook_endpoint.limit_reached}, {@code webhook_endpoint.disabled}, {@code
- *     webhook_delivery.not_found}, {@code webhook_delivery.already_delivered}, {@code
- *     webhook_delivery.in_progress}, {@code quote.not_found}, {@code payment.not_found}, {@code
- *     payment.rejected}, {@code booking.payment_rejected}, {@code enrollment.payment_rejected},
- *     {@code live_charge.not_found}, {@code live_charge.rejected}, {@code refund.not_found}, {@code
+ *     {@code enrollment.attendance_rejected}, {@code records.not_enabled}, {@code
+ *     record_type.not_found}, {@code record_request.not_found}, {@code record_request.rejected},
+ *     {@code access.not_enabled}, {@code access_check.not_found}, {@code check_in.rejected}, {@code
+ *     booking.not_found}, {@code order.cannot_move}, {@code order.changed}, {@code order.rejected},
+ *     {@code order.cannot_change}, {@code order.payment_rejected}, {@code payments.not_enabled},
+ *     {@code api_key.owner_missing}, {@code webhook.invalid_url}, {@code
+ *     webhook_endpoint.not_found}, {@code webhook_endpoint.limit_reached}, {@code
+ *     webhook_endpoint.disabled}, {@code webhook_delivery.not_found}, {@code
+ *     webhook_delivery.already_delivered}, {@code webhook_delivery.in_progress}, {@code
+ *     quote.not_found}, {@code payment.not_found}, {@code payment.rejected}, {@code
+ *     booking.payment_rejected}, {@code enrollment.payment_rejected}, {@code
+ *     live_charge.not_found}, {@code live_charge.rejected}, {@code refund.not_found}, {@code
  *     refund.rejected}, {@code dispute.not_found}, {@code membership.coupon_rejected}, {@code
  *     invoice.not_found}, {@code customer.not_found}, {@code customer.phone_taken}, {@code
  *     customer.document_taken}, {@code customer.identity_conflict}, {@code conversation.not_found},

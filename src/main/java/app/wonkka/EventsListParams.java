@@ -38,8 +38,8 @@ public final class EventsListParams implements CursorParams<EventsListParams> {
    * {@code work_order.updated}, {@code asset.created}, {@code asset.updated}, {@code
    * service.created}, {@code service.updated}, {@code professional.created}, {@code
    * professional.updated}, {@code block.created}, {@code block.deleted}, {@code customer.created},
-   * {@code customer.updated}, {@code conversation.handoff_requested}, {@code
-   * conversation.resolved}, {@code message.received}, {@code survey.responded}, {@code
+   * {@code customer.updated}, {@code record.completed}, {@code conversation.handoff_requested},
+   * {@code conversation.resolved}, {@code message.received}, {@code survey.responded}, {@code
    * payment.created}, {@code payment.paid}, {@code payment.failed}, {@code payment.expired}, {@code
    * payment.canceled}, {@code payment.refunded}, {@code payment.review_required}, {@code
    * payment.disputed}, {@code invoice.issued}, {@code credit_note.issued}.

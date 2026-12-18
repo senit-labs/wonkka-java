@@ -12,6 +12,9 @@ import java.util.Objects;
  *     bookings:read}.
  * @param customerId Who books: the customer's {@code id}, or {@code ext:} followed by your {@code
  *     external_id}. Create the customer first with {@code PUT /customers/{id}}.
+ * @param attendeeName Who comes, when it is not the customer who books, such as their son. The team
+ *     sees the name on the booking, and the records the business asks for are that person's. The
+ *     confirmation and the payment stay the customer's.
  * @param startsAt When it starts, in ISO 8601.
  * @param endsAt When it ends. Left out, the service's own duration decides.
  * @param professionalId Who attends it. Required when the service needs a professional.
@@ -31,18 +34,19 @@ import java.util.Objects;
  *     /payments} lists, to be confirmed with {@code POST /payments/{id}/confirm}. One of {@code
  *     online}, {@code online_transfer}, {@code bank_transfer}.
  * @param overrideRules For a system the team operates, such as the front desk's: {@code true} books
- *     as the team would in the panel. The minimum notice and the booking window, which bind only
- *     what customers book on their own, are not applied; the deposit asked of a customer who missed
- *     or moved bookings is not asked; and {@code payment_method} can be left out of a booking whose
- *     service has a {@code prepayment}: the customer pays at the place, and the booking waits as
- *     {@code pending_payment} until its payment, which {@code GET /payments} lists, is confirmed
- *     with {@code POST /payments/{id}/confirm}, as when the team picks paying at the place. The
- *     panel has no way to confirm such a booking unpaid, so neither does this. Left out, {@code
- *     false}.
+ *     as the team would in the panel. The minimum notice, the booking window and the records the
+ *     business requires before booking, which bind only what customers book on their own, are not
+ *     applied; the deposit asked of a customer who missed or moved bookings is not asked; and
+ *     {@code payment_method} can be left out of a booking whose service has a {@code prepayment}:
+ *     the customer pays at the place, and the booking waits as {@code pending_payment} until its
+ *     payment, which {@code GET /payments} lists, is confirmed with {@code POST
+ *     /payments/{id}/confirm}, as when the team picks paying at the place. The panel has no way to
+ *     confirm such a booking unpaid, so neither does this. Left out, {@code false}.
  */
 public record BookingCreate(
     @SerializedName("external_id") String externalId,
     @SerializedName("customer_id") String customerId,
+    @SerializedName("attendee_name") String attendeeName,
     @SerializedName("service_id") String serviceId,
     @SerializedName("starts_at") String startsAt,
     @SerializedName("ends_at") String endsAt,
@@ -60,6 +64,7 @@ public record BookingCreate(
   public static final class Builder {
     private String externalId;
     private String customerId;
+    private String attendeeName;
     private String serviceId;
     private String startsAt;
     private String endsAt;
@@ -88,6 +93,16 @@ public record BookingCreate(
      */
     public Builder customerId(String customerId) {
       this.customerId = customerId;
+      return this;
+    }
+
+    /**
+     * Who comes, when it is not the customer who books, such as their son. The team sees the name
+     * on the booking, and the records the business asks for are that person's. The confirmation and
+     * the payment stay the customer's.
+     */
+    public Builder attendeeName(String attendeeName) {
+      this.attendeeName = attendeeName;
       return this;
     }
 
@@ -149,13 +164,14 @@ public record BookingCreate(
 
     /**
      * For a system the team operates, such as the front desk's: {@code true} books as the team
-     * would in the panel. The minimum notice and the booking window, which bind only what customers
-     * book on their own, are not applied; the deposit asked of a customer who missed or moved
-     * bookings is not asked; and {@code payment_method} can be left out of a booking whose service
-     * has a {@code prepayment}: the customer pays at the place, and the booking waits as {@code
-     * pending_payment} until its payment, which {@code GET /payments} lists, is confirmed with
-     * {@code POST /payments/{id}/confirm}, as when the team picks paying at the place. The panel
-     * has no way to confirm such a booking unpaid, so neither does this. Left out, {@code false}.
+     * would in the panel. The minimum notice, the booking window and the records the business
+     * requires before booking, which bind only what customers book on their own, are not applied;
+     * the deposit asked of a customer who missed or moved bookings is not asked; and {@code
+     * payment_method} can be left out of a booking whose service has a {@code prepayment}: the
+     * customer pays at the place, and the booking waits as {@code pending_payment} until its
+     * payment, which {@code GET /payments} lists, is confirmed with {@code POST
+     * /payments/{id}/confirm}, as when the team picks paying at the place. The panel has no way to
+     * confirm such a booking unpaid, so neither does this. Left out, {@code false}.
      */
     public Builder overrideRules(boolean overrideRules) {
       this.overrideRules = overrideRules;
@@ -169,6 +185,7 @@ public record BookingCreate(
       return new BookingCreate(
           externalId,
           Objects.requireNonNull(customerId, "customerId"),
+          attendeeName,
           Objects.requireNonNull(serviceId, "serviceId"),
           Objects.requireNonNull(startsAt, "startsAt"),
           endsAt,

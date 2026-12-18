@@ -14,9 +14,9 @@ import java.util.List;
  * @param modules What the workspace has switched on in the locations the key reaches. An endpoint
  *     of a module that is off answers with its {@code *.not_enabled} error. One of {@code
  *     reservations}, {@code rentals}, {@code classes}, {@code memberships}, {@code access}, {@code
- *     commerce}, {@code counter}, {@code work_orders}, {@code payments}, {@code staff}, {@code
- *     resources}, {@code analytics}, {@code advanced_catalog}, {@code satisfaction_surveys}, {@code
- *     automatic_printing}, {@code electronic_invoicing}.
+ *     commerce}, {@code counter}, {@code work_orders}, {@code records}, {@code payments}, {@code
+ *     staff}, {@code resources}, {@code analytics}, {@code advanced_catalog}, {@code
+ *     satisfaction_surveys}, {@code automatic_printing}, {@code electronic_invoicing}.
  */
 public record Account(
     @SerializedName("object") String object,

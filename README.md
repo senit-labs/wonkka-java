@@ -8,7 +8,7 @@ is Gson, because the JDK reads no JSON.
 <dependency>
   <groupId>app.wonkka</groupId>
   <artifactId>wonkka</artifactId>
-  <version>1.1.0</version>
+  <version>1.2.0</version>
 </dependency>
 ```
 
