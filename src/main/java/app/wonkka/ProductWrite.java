@@ -9,6 +9,10 @@ import java.util.Objects;
  * @param externalId Your own code for the product. It decides which product is updated; a new code
  *     creates one.
  * @param name Required to create a product.
+ * @param alternateNames Other names customers use for it; the WhatsApp assistant understands them
+ *     and its search finds it by them. Up to 8, 40 characters each. The list replaces the one
+ *     stored, without repeats or the name itself; send it empty to clear them. Left out, they stay
+ *     as they are.
  * @param price The list price, in the minor unit. Required to create a product.
  * @param category Created when the location has no category by that name.
  * @param stock Units on hand; {@code null} stops counting. Left as it is when omitted, and for
@@ -38,6 +42,7 @@ import java.util.Objects;
 public record ProductWrite(
     @SerializedName("external_id") String externalId,
     @SerializedName("name") String name,
+    @SerializedName("alternate_names") List<String> alternateNames,
     @SerializedName("price") ProductWritePrice price,
     @SerializedName("category") String category,
     @SerializedName("stock") Long stock,
@@ -59,6 +64,7 @@ public record ProductWrite(
   public static final class Builder {
     private String externalId;
     private String name;
+    private List<String> alternateNames;
     private ProductWritePrice price;
     private String category;
     private Long stock;
@@ -85,6 +91,16 @@ public record ProductWrite(
     /** Required to create a product. */
     public Builder name(String name) {
       this.name = name;
+      return this;
+    }
+
+    /**
+     * Other names customers use for it; the WhatsApp assistant understands them and its search
+     * finds it by them. Up to 8, 40 characters each. The list replaces the one stored, without
+     * repeats or the name itself; send it empty to clear them. Left out, they stay as they are.
+     */
+    public Builder alternateNames(List<String> alternateNames) {
+      this.alternateNames = alternateNames;
       return this;
     }
 
@@ -193,6 +209,7 @@ public record ProductWrite(
       return new ProductWrite(
           Objects.requireNonNull(externalId, "externalId"),
           name,
+          alternateNames,
           price,
           category,
           stock,

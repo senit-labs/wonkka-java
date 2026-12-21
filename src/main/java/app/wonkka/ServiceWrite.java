@@ -2,6 +2,7 @@
 package app.wonkka;
 
 import com.google.gson.annotations.SerializedName;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -10,6 +11,10 @@ import java.util.Objects;
  * @param kind What a new service is: an appointment (the default) or something rented by the hour.
  *     A service never changes kind. One of {@code appointment}, {@code rental}.
  * @param name Required to create a service.
+ * @param alternateNames Other names customers use for it; the WhatsApp assistant understands them
+ *     and its search finds it by them. Up to 8, 40 characters each. The list replaces the one
+ *     stored, without repeats or the name itself; send it empty to clear them. Left out, they stay
+ *     as they are.
  * @param durationMinutes How long a booking of it lasts. Required to create a service.
  * @param price The list price, in the minor unit. Required to create a service.
  * @param active {@code false} withdraws the service: it can no longer be booked, and its history
@@ -22,6 +27,7 @@ public record ServiceWrite(
     @SerializedName("external_id") String externalId,
     @SerializedName("kind") String kind,
     @SerializedName("name") String name,
+    @SerializedName("alternate_names") List<String> alternateNames,
     @SerializedName("description") String description,
     @SerializedName("duration_minutes") Long durationMinutes,
     @SerializedName("price") ServiceWritePrice price,
@@ -38,6 +44,7 @@ public record ServiceWrite(
     private String externalId;
     private String kind;
     private String name;
+    private List<String> alternateNames;
     private String description;
     private Long durationMinutes;
     private ServiceWritePrice price;
@@ -67,6 +74,16 @@ public record ServiceWrite(
     /** Required to create a service. */
     public Builder name(String name) {
       this.name = name;
+      return this;
+    }
+
+    /**
+     * Other names customers use for it; the WhatsApp assistant understands them and its search
+     * finds it by them. Up to 8, 40 characters each. The list replaces the one stored, without
+     * repeats or the name itself; send it empty to clear them. Left out, they stay as they are.
+     */
+    public Builder alternateNames(List<String> alternateNames) {
+      this.alternateNames = alternateNames;
       return this;
     }
 
@@ -119,6 +136,7 @@ public record ServiceWrite(
           Objects.requireNonNull(externalId, "externalId"),
           kind,
           name,
+          alternateNames,
           description,
           durationMinutes,
           price,

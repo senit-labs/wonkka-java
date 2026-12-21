@@ -12,6 +12,8 @@ import java.util.List;
  *     to address the service as {@code ext:&lt;external_id&gt;}.
  * @param kind An appointment with the business, or something it rents out by the hour. One of
  *     {@code appointment}, {@code rental}.
+ * @param alternateNames Other names customers use for it; the WhatsApp assistant understands them
+ *     and its search finds it by them. Up to 8, 40 characters each.
  * @param bookable Whether customers can book it now: false once it is switched off or left without
  *     a price. Lists return only bookable services; an event's data may carry one that is not.
  * @param imageUrl The service's photo, when it has one.
@@ -38,6 +40,7 @@ public record Service(
     @SerializedName("external_id") String externalId,
     @SerializedName("kind") String kind,
     @SerializedName("name") String name,
+    @SerializedName("alternate_names") List<String> alternateNames,
     @SerializedName("bookable") boolean bookable,
     @SerializedName("description") String description,
     @SerializedName("image_url") String imageUrl,

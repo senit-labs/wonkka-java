@@ -10,6 +10,8 @@ import java.util.List;
  * @param object Always {@code product}.
  * @param externalId Your own code for the product (its SKU). Unique in the location. Use it to
  *     address the product as {@code ext:&lt;external_id&gt;}.
+ * @param alternateNames Other names customers use for it; the WhatsApp assistant understands them
+ *     and its search finds it by them. Up to 8, 40 characters each.
  * @param imageUrl A public link to the product's photo, as customers get it on WhatsApp. It changes
  *     when the photo does. Null when it has none.
  * @param kind {@code item} is sold as is. {@code family} groups variants and is never sold itself.
@@ -42,6 +44,7 @@ public record Product(
     @SerializedName("location_id") String locationId,
     @SerializedName("external_id") String externalId,
     @SerializedName("name") String name,
+    @SerializedName("alternate_names") List<String> alternateNames,
     @SerializedName("description") String description,
     @SerializedName("image_url") String imageUrl,
     @SerializedName("kind") String kind,

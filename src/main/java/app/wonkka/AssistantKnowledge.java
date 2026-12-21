@@ -19,6 +19,16 @@ import java.util.List;
  * @param escalationRules When the assistant should leave the conversation to a person.
  * @param productChoice How the business picks a product the customer did not name exactly.
  * @param faqs The questions customers ask most, each answered.
+ * @param handoffTopics Topics the assistant always passes to a person instead of answering, from a
+ *     closed list. {@code discount_request}: the customer asks for a discount or a better price.
+ *     {@code refund_or_return}: a refund, a return or an exchange. {@code payment_problem}: a
+ *     payment that failed, was charged twice or did not arrive. {@code large_order}: buying
+ *     wholesale or a large quantity. {@code custom_quote}: a quote for an event, a group or
+ *     something not in the catalog. {@code health_question}: a health or medical question, or
+ *     whether a treatment suits them. {@code job_or_supplier}: working at the business, selling to
+ *     it or offering a partnership. One of {@code discount_request}, {@code refund_or_return},
+ *     {@code payment_problem}, {@code large_order}, {@code custom_quote}, {@code health_question},
+ *     {@code job_or_supplier}.
  */
 public record AssistantKnowledge(
     @SerializedName("object") String object,
@@ -31,4 +41,5 @@ public record AssistantKnowledge(
     @SerializedName("business_hours") String businessHours,
     @SerializedName("escalation_rules") String escalationRules,
     @SerializedName("product_choice") String productChoice,
-    @SerializedName("faqs") List<AssistantKnowledgeFaqsItem> faqs) {}
+    @SerializedName("faqs") List<AssistantKnowledgeFaqsItem> faqs,
+    @SerializedName("handoff_topics") List<String> handoffTopics) {}

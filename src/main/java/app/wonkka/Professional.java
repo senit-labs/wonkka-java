@@ -8,6 +8,8 @@ import java.util.List;
  * Someone of the team who attends bookings.
  *
  * @param object Always {@code professional}.
+ * @param alternateNames Other names customers call this person by; the WhatsApp assistant
+ *     understands them and its search finds the person by any of them. Up to 8, 40 characters each.
  * @param avatarUrl Their photo, when they have one.
  * @param status {@code active} takes bookings; {@code inactive} is on leave and takes none for now;
  *     {@code archived} no longer works there. One of {@code active}, {@code inactive}, {@code
@@ -23,6 +25,7 @@ public record Professional(
     @SerializedName("object") String object,
     @SerializedName("location_id") String locationId,
     @SerializedName("name") String name,
+    @SerializedName("alternate_names") List<String> alternateNames,
     @SerializedName("avatar_url") String avatarUrl,
     @SerializedName("status") String status,
     @SerializedName("service_ids") List<String> serviceIds,
