@@ -18,11 +18,18 @@ import java.util.Objects;
  * @param startsAt When it starts, in ISO 8601. For a rental by dates, any time of the date it
  *     starts on, in the location's time zone: its hours are the rental's own.
  * @param endsAt When it ends. Left out, the service's own duration decides. Not read when {@code
- *     stay_units} is sent.
- * @param stayUnits How many periods, for a rental sold that way (the service's {@code
- *     rental_terms}). Left out, they are counted from {@code starts_at} to {@code ends_at} and,
- *     without an end, it is the fewest the rental takes. Sent for anything else, the booking is
- *     refused.
+ *     stay_units} is sent. For a rental by dates, any time of the date it ends on: without {@code
+ *     stay_unit}, the booking takes the cheapest of the periods it is sold by that goes exactly
+ *     from one date to the other.
+ * @param stayUnits How many periods of {@code stay_unit}, for a rental by dates (the service's
+ *     {@code rental_terms}). Left out, they are counted from {@code starts_at} to {@code ends_at}
+ *     and, without an end, it is the fewest the rental takes. Sent for anything else, the booking
+ *     is refused.
+ * @param stayUnit Which of the periods the rental is sold by: the {@code unit} of its {@code
+ *     rental_terms} or of one in {@code other_rates}, at that one's price. Left out, it is the
+ *     rental's own {@code unit}, or the cheapest that fits when only {@code ends_at} is sent. Any
+ *     other, or one sent for a service not rented by dates, is refused. One of {@code day}, {@code
+ *     night}, {@code week}, {@code half_month}, {@code month}.
  * @param professionalId Who attends it. Required when the service needs a professional.
  * @param resourceId The unit it takes, for a service booked by unit. Left out, the first free one
  *     is given.
@@ -57,6 +64,7 @@ public record BookingCreate(
     @SerializedName("starts_at") String startsAt,
     @SerializedName("ends_at") String endsAt,
     @SerializedName("stay_units") Long stayUnits,
+    @SerializedName("stay_unit") String stayUnit,
     @SerializedName("professional_id") String professionalId,
     @SerializedName("resource_id") String resourceId,
     @SerializedName("discount_code") String discountCode,
@@ -76,6 +84,7 @@ public record BookingCreate(
     private String startsAt;
     private String endsAt;
     private Long stayUnits;
+    private String stayUnit;
     private String professionalId;
     private String resourceId;
     private String discountCode;
@@ -130,7 +139,9 @@ public record BookingCreate(
 
     /**
      * When it ends. Left out, the service's own duration decides. Not read when {@code stay_units}
-     * is sent.
+     * is sent. For a rental by dates, any time of the date it ends on: without {@code stay_unit},
+     * the booking takes the cheapest of the periods it is sold by that goes exactly from one date
+     * to the other.
      */
     public Builder endsAt(String endsAt) {
       this.endsAt = endsAt;
@@ -138,12 +149,25 @@ public record BookingCreate(
     }
 
     /**
-     * How many periods, for a rental sold that way (the service's {@code rental_terms}). Left out,
-     * they are counted from {@code starts_at} to {@code ends_at} and, without an end, it is the
-     * fewest the rental takes. Sent for anything else, the booking is refused.
+     * How many periods of {@code stay_unit}, for a rental by dates (the service's {@code
+     * rental_terms}). Left out, they are counted from {@code starts_at} to {@code ends_at} and,
+     * without an end, it is the fewest the rental takes. Sent for anything else, the booking is
+     * refused.
      */
     public Builder stayUnits(long stayUnits) {
       this.stayUnits = stayUnits;
+      return this;
+    }
+
+    /**
+     * Which of the periods the rental is sold by: the {@code unit} of its {@code rental_terms} or
+     * of one in {@code other_rates}, at that one's price. Left out, it is the rental's own {@code
+     * unit}, or the cheapest that fits when only {@code ends_at} is sent. Any other, or one sent
+     * for a service not rented by dates, is refused. One of {@code day}, {@code night}, {@code
+     * week}, {@code half_month}, {@code month}.
+     */
+    public Builder stayUnit(String stayUnit) {
+      this.stayUnit = stayUnit;
       return this;
     }
 
@@ -214,6 +238,7 @@ public record BookingCreate(
           Objects.requireNonNull(startsAt, "startsAt"),
           endsAt,
           stayUnits,
+          stayUnit,
           professionalId,
           resourceId,
           discountCode,

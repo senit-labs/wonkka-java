@@ -22,7 +22,8 @@ import java.util.List;
  * @param rentalTerms Set when it is rented by dates: it is booked by dates ({@code rental_starts}
  *     of its availability, {@code stay_units} of a booking) and not by the hour. Null for an
  *     appointment or a rental by the hour.
- * @param price What it costs. With {@code rental_terms}, what one period costs.
+ * @param price What it costs. With {@code rental_terms}, what one period of its {@code unit} costs;
+ *     the ones in {@code other_rates} have their own price.
  * @param scheduledPrice The next list price the business scheduled, which a booking for that day or
  *     later already pays. Null when none is scheduled.
  * @param prepayment What the business asks ahead to hold a time of this service.

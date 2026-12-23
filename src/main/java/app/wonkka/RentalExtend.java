@@ -4,8 +4,8 @@ package app.wonkka;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * @param addedUnits How many periods to add, for a rental sold that way. Send this or {@code
- *     ends_at}.
+ * @param addedUnits How many periods to add, of the kind it was booked by (its {@code stay_unit}),
+ *     for a rental sold that way. Send this or {@code ends_at}.
  * @param endsAt When it ends now, in ISO 8601: one of the ends {@code GET /bookings/{id}/extension}
  *     lists. The end the booking already has changes nothing, so sending this again is safe.
  * @param notifyCustomer Whether the customer is told on WhatsApp. Left out, they are.
@@ -27,7 +27,10 @@ public record RentalExtend(
 
     private Builder() {}
 
-    /** How many periods to add, for a rental sold that way. Send this or {@code ends_at}. */
+    /**
+     * How many periods to add, of the kind it was booked by (its {@code stay_unit}), for a rental
+     * sold that way. Send this or {@code ends_at}.
+     */
     public Builder addedUnits(long addedUnits) {
       this.addedUnits = addedUnits;
       return this;

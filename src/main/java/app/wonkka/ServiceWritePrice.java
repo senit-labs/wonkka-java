@@ -6,7 +6,7 @@ import java.util.Objects;
 
 /**
  * The list price, in the minor unit. Required to create a service. With {@code rental_terms}, it is
- * the price of one period.
+ * the price of one period of its {@code unit}; the ones in {@code other_rates} have their own.
  *
  * @param currency Must be the workspace's currency.
  */

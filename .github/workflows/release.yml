@@ -16,9 +16,9 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Refuse a tag that is not v1.4.0 on the default branch
+      - name: Refuse a tag that is not v1.5.0 on the default branch
         run: |
-          test "$GITHUB_REF_NAME" = "v1.4.0"
+          test "$GITHUB_REF_NAME" = "v1.5.0"
           git merge-base --is-ancestor "$GITHUB_SHA" "origin/$DEFAULT_BRANCH"
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
@@ -26,7 +26,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - run: mvn -B -q package
+      - run: mvn -B -q -Daether.connector.http.retryHandler.count=8 -Daether.connector.http.retryHandler.interval=10000 -Daether.transport.http.retryHandler.count=8 -Daether.transport.http.retryHandler.interval=10000 package
 
   publish:
     needs: build
@@ -47,7 +47,7 @@ jobs:
           server-password: CENTRAL_PASSWORD
           gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
           gpg-passphrase: GPG_PASSPHRASE
-      - run: mvn -B -q -Prelease deploy
+      - run: mvn -B -q -Daether.connector.http.retryHandler.count=8 -Daether.connector.http.retryHandler.interval=10000 -Daether.transport.http.retryHandler.count=8 -Daether.transport.http.retryHandler.interval=10000 -Prelease deploy
         env:
           CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
           CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}

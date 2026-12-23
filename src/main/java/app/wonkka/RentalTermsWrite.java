@@ -2,6 +2,7 @@
 package app.wonkka;
 
 import com.google.gson.annotations.SerializedName;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -20,6 +21,10 @@ import java.util.Objects;
  *     90 days or nights, 52 weeks, 24 half months or 12 months.
  * @param withinHours Whether it only starts and ends while the location is open. {@code false} for
  *     a place that takes guests on a day its desk is closed. Left out, {@code true}.
+ * @param otherRates The other periods it is sold by, each at its own price: a bed by the night that
+ *     is also rented by the week and by the month. They share its hours and its units. The list
+ *     replaces the saved one, and an empty one removes them. Left out, the saved ones stay, except
+ *     one with the {@code unit} you send as the rental's own.
  */
 public record RentalTermsWrite(
     @SerializedName("unit") String unit,
@@ -27,7 +32,8 @@ public record RentalTermsWrite(
     @SerializedName("end_time") String endTime,
     @SerializedName("min_units") Long minUnits,
     @SerializedName("max_units") Long maxUnits,
-    @SerializedName("within_hours") Boolean withinHours) {
+    @SerializedName("within_hours") Boolean withinHours,
+    @SerializedName("other_rates") List<RentalRateWrite> otherRates) {
   /** A {@code RentalTermsWrite} to fill: set its fields, then call {@link Builder#build()}. */
   public static Builder builder() {
     return new Builder();
@@ -41,6 +47,7 @@ public record RentalTermsWrite(
     private Long minUnits;
     private Long maxUnits;
     private Boolean withinHours;
+    private List<RentalRateWrite> otherRates;
 
     private Builder() {}
 
@@ -97,6 +104,17 @@ public record RentalTermsWrite(
     }
 
     /**
+     * The other periods it is sold by, each at its own price: a bed by the night that is also
+     * rented by the week and by the month. They share its hours and its units. The list replaces
+     * the saved one, and an empty one removes them. Left out, the saved ones stay, except one with
+     * the {@code unit} you send as the rental's own.
+     */
+    public Builder otherRates(List<RentalRateWrite> otherRates) {
+      this.otherRates = otherRates;
+      return this;
+    }
+
+    /**
      * @throws NullPointerException when a field the API requires was not set
      */
     public RentalTermsWrite build() {
@@ -106,7 +124,8 @@ public record RentalTermsWrite(
           Objects.requireNonNull(endTime, "endTime"),
           minUnits,
           maxUnits,
-          withinHours);
+          withinHours,
+          otherRates);
     }
   }
 }

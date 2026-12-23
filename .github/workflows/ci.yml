@@ -23,4 +23,4 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ matrix.version }}
-      - run: mvn -B -q package
+      - run: mvn -B -q -Daether.connector.http.retryHandler.count=8 -Daether.connector.http.retryHandler.interval=10000 -Daether.transport.http.retryHandler.count=8 -Daether.transport.http.retryHandler.interval=10000 package

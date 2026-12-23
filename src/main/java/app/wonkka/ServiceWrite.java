@@ -19,10 +19,12 @@ import java.util.Objects;
  * @param durationMinutes How long a booking of it lasts. Required to create a service. A rental by
  *     dates ({@code rental_terms}) does not need it.
  * @param price The list price, in the minor unit. Required to create a service. With {@code
- *     rental_terms}, it is the price of one period.
+ *     rental_terms}, it is the price of one period of its {@code unit}; the ones in {@code
+ *     other_rates} have their own.
  * @param rentalTerms Set to rent it by dates instead of by the hour: a cabin, a car. The object
- *     replaces the terms the rental had. {@code null} goes back to renting it by the hour and needs
- *     {@code duration_minutes}. Left out, nothing changes. Bookings already made stay as they are.
+ *     replaces the terms the rental had, except {@code other_rates}, which stay when they are left
+ *     out. {@code null} goes back to renting it by the hour and needs {@code duration_minutes}.
+ *     Left out, nothing changes. Bookings already made stay as they are.
  * @param active {@code false} withdraws the service: it can no longer be booked, and its history
  *     stays. {@code true} brings it back.
  * @param requiresProfessional Whether a booking must say who attends it. The location needs at
@@ -112,7 +114,8 @@ public record ServiceWrite(
 
     /**
      * The list price, in the minor unit. Required to create a service. With {@code rental_terms},
-     * it is the price of one period.
+     * it is the price of one period of its {@code unit}; the ones in {@code other_rates} have their
+     * own.
      */
     public Builder price(ServiceWritePrice price) {
       this.price = price;
@@ -121,8 +124,9 @@ public record ServiceWrite(
 
     /**
      * Set to rent it by dates instead of by the hour: a cabin, a car. The object replaces the terms
-     * the rental had. {@code null} goes back to renting it by the hour and needs {@code
-     * duration_minutes}. Left out, nothing changes. Bookings already made stay as they are.
+     * the rental had, except {@code other_rates}, which stay when they are left out. {@code null}
+     * goes back to renting it by the hour and needs {@code duration_minutes}. Left out, nothing
+     * changes. Bookings already made stay as they are.
      */
     public Builder rentalTerms(RentalTermsWrite rentalTerms) {
       this.rentalTerms = rentalTerms;
