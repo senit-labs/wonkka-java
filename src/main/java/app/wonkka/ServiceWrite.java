@@ -8,15 +8,21 @@ import java.util.Objects;
 /**
  * @param externalId Your own code for the service. It decides which service is updated; a new code
  *     creates one.
- * @param kind What a new service is: an appointment (the default) or something rented by the hour.
- *     A service never changes kind. One of {@code appointment}, {@code rental}.
+ * @param kind What a new service is: an appointment (the default) or something rented out, which
+ *     one sent with {@code rental_terms} always is. A service never changes kind. One of {@code
+ *     appointment}, {@code rental}.
  * @param name Required to create a service.
  * @param alternateNames Other names customers use for it; the WhatsApp assistant understands them
  *     and its search finds it by them. Up to 8, 40 characters each. The list replaces the one
  *     stored, without repeats or the name itself; send it empty to clear them. Left out, they stay
  *     as they are.
- * @param durationMinutes How long a booking of it lasts. Required to create a service.
- * @param price The list price, in the minor unit. Required to create a service.
+ * @param durationMinutes How long a booking of it lasts. Required to create a service. A rental by
+ *     dates ({@code rental_terms}) does not need it.
+ * @param price The list price, in the minor unit. Required to create a service. With {@code
+ *     rental_terms}, it is the price of one period.
+ * @param rentalTerms Set to rent it by dates instead of by the hour: a cabin, a car. The object
+ *     replaces the terms the rental had. {@code null} goes back to renting it by the hour and needs
+ *     {@code duration_minutes}. Left out, nothing changes. Bookings already made stay as they are.
  * @param active {@code false} withdraws the service: it can no longer be booked, and its history
  *     stays. {@code true} brings it back.
  * @param requiresProfessional Whether a booking must say who attends it. The location needs at
@@ -31,6 +37,7 @@ public record ServiceWrite(
     @SerializedName("description") String description,
     @SerializedName("duration_minutes") Long durationMinutes,
     @SerializedName("price") ServiceWritePrice price,
+    @SerializedName("rental_terms") RentalTermsWrite rentalTerms,
     @SerializedName("active") Boolean active,
     @SerializedName("requires_professional") Boolean requiresProfessional,
     @SerializedName("prepayment") ServiceWritePrepayment prepayment) {
@@ -48,6 +55,7 @@ public record ServiceWrite(
     private String description;
     private Long durationMinutes;
     private ServiceWritePrice price;
+    private RentalTermsWrite rentalTerms;
     private Boolean active;
     private Boolean requiresProfessional;
     private ServiceWritePrepayment prepayment;
@@ -63,8 +71,9 @@ public record ServiceWrite(
     }
 
     /**
-     * What a new service is: an appointment (the default) or something rented by the hour. A
-     * service never changes kind. One of {@code appointment}, {@code rental}.
+     * What a new service is: an appointment (the default) or something rented out, which one sent
+     * with {@code rental_terms} always is. A service never changes kind. One of {@code
+     * appointment}, {@code rental}.
      */
     public Builder kind(String kind) {
       this.kind = kind;
@@ -92,15 +101,31 @@ public record ServiceWrite(
       return this;
     }
 
-    /** How long a booking of it lasts. Required to create a service. */
+    /**
+     * How long a booking of it lasts. Required to create a service. A rental by dates ({@code
+     * rental_terms}) does not need it.
+     */
     public Builder durationMinutes(long durationMinutes) {
       this.durationMinutes = durationMinutes;
       return this;
     }
 
-    /** The list price, in the minor unit. Required to create a service. */
+    /**
+     * The list price, in the minor unit. Required to create a service. With {@code rental_terms},
+     * it is the price of one period.
+     */
     public Builder price(ServiceWritePrice price) {
       this.price = price;
+      return this;
+    }
+
+    /**
+     * Set to rent it by dates instead of by the hour: a cabin, a car. The object replaces the terms
+     * the rental had. {@code null} goes back to renting it by the hour and needs {@code
+     * duration_minutes}. Left out, nothing changes. Bookings already made stay as they are.
+     */
+    public Builder rentalTerms(RentalTermsWrite rentalTerms) {
+      this.rentalTerms = rentalTerms;
       return this;
     }
 
@@ -140,6 +165,7 @@ public record ServiceWrite(
           description,
           durationMinutes,
           price,
+          rentalTerms,
           active,
           requiresProfessional,
           prepayment);

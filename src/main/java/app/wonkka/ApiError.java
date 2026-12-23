@@ -16,30 +16,31 @@ import java.util.List;
  *     advanced_catalog.required}, {@code discount_code.rejected}, {@code order.undo_expired},
  *     {@code order.cannot_reschedule}, {@code order.cannot_delay}, {@code order.not_found}, {@code
  *     booking.rejected}, {@code booking.cannot_cancel}, {@code booking.cannot_reschedule}, {@code
- *     booking.attendance_rejected}, {@code professional.not_found}, {@code block.not_found}, {@code
- *     block.rejected}, {@code assistant_knowledge.rejected}, {@code hours_change.not_found}, {@code
- *     hours_change.rejected}, {@code bookings.not_enabled}, {@code service.not_found}, {@code
- *     class.not_found}, {@code enrollment.not_found}, {@code gift_card.not_found}, {@code
- *     gift_card.rejected}, {@code membership.not_found}, {@code enrollment.rejected}, {@code
- *     enrollment.cannot_cancel}, {@code classes.not_enabled}, {@code membership.rejected}, {@code
- *     membership.cannot_cancel}, {@code work_orders.not_enabled}, {@code work_order.not_found},
- *     {@code work_order.rejected}, {@code work_order.stale}, {@code work_order.payment_rejected},
- *     {@code work_order_item.not_found}, {@code work_order_stage.not_found}, {@code
- *     asset.not_found}, {@code asset.rejected}, {@code memberships.not_enabled}, {@code
- *     membership.cannot_pause}, {@code membership.cannot_resume}, {@code membership.cannot_renew},
- *     {@code membership.schedule_rejected}, {@code membership.benefit_rejected}, {@code
- *     class.cannot_cancel}, {@code enrollment.cannot_move}, {@code enrollment.attendance_rejected},
- *     {@code records.not_enabled}, {@code record_type.not_found}, {@code record_request.not_found},
- *     {@code record_request.rejected}, {@code access.not_enabled}, {@code access_check.not_found},
- *     {@code check_in.rejected}, {@code booking.not_found}, {@code order.cannot_move}, {@code
- *     order.changed}, {@code order.rejected}, {@code order.cannot_change}, {@code
- *     order.payment_rejected}, {@code payments.not_enabled}, {@code api_key.owner_missing}, {@code
- *     webhook.invalid_url}, {@code webhook_endpoint.not_found}, {@code
- *     webhook_endpoint.limit_reached}, {@code webhook_endpoint.disabled}, {@code
- *     webhook_delivery.not_found}, {@code webhook_delivery.already_delivered}, {@code
- *     webhook_delivery.in_progress}, {@code quote.not_found}, {@code payment.not_found}, {@code
- *     payment.rejected}, {@code booking.payment_rejected}, {@code enrollment.payment_rejected},
- *     {@code live_charge.not_found}, {@code live_charge.rejected}, {@code refund.not_found}, {@code
+ *     booking.cannot_extend}, {@code booking.attendance_rejected}, {@code professional.not_found},
+ *     {@code block.not_found}, {@code block.rejected}, {@code assistant_knowledge.rejected}, {@code
+ *     hours_change.not_found}, {@code hours_change.rejected}, {@code bookings.not_enabled}, {@code
+ *     service.not_found}, {@code class.not_found}, {@code enrollment.not_found}, {@code
+ *     gift_card.not_found}, {@code gift_card.rejected}, {@code membership.not_found}, {@code
+ *     enrollment.rejected}, {@code enrollment.cannot_cancel}, {@code classes.not_enabled}, {@code
+ *     membership.rejected}, {@code membership.cannot_cancel}, {@code work_orders.not_enabled},
+ *     {@code work_order.not_found}, {@code work_order.rejected}, {@code work_order.stale}, {@code
+ *     work_order.payment_rejected}, {@code work_order_item.not_found}, {@code
+ *     work_order_stage.not_found}, {@code asset.not_found}, {@code asset.rejected}, {@code
+ *     memberships.not_enabled}, {@code membership.cannot_pause}, {@code membership.cannot_resume},
+ *     {@code membership.cannot_renew}, {@code membership.schedule_rejected}, {@code
+ *     membership.benefit_rejected}, {@code class.cannot_cancel}, {@code enrollment.cannot_move},
+ *     {@code enrollment.attendance_rejected}, {@code records.not_enabled}, {@code
+ *     record_type.not_found}, {@code record_request.not_found}, {@code record_request.rejected},
+ *     {@code access.not_enabled}, {@code access_check.not_found}, {@code check_in.rejected}, {@code
+ *     booking.not_found}, {@code order.cannot_move}, {@code order.changed}, {@code order.rejected},
+ *     {@code order.cannot_change}, {@code order.payment_rejected}, {@code payments.not_enabled},
+ *     {@code api_key.owner_missing}, {@code webhook.invalid_url}, {@code
+ *     webhook_endpoint.not_found}, {@code webhook_endpoint.limit_reached}, {@code
+ *     webhook_endpoint.disabled}, {@code webhook_delivery.not_found}, {@code
+ *     webhook_delivery.already_delivered}, {@code webhook_delivery.in_progress}, {@code
+ *     quote.not_found}, {@code payment.not_found}, {@code payment.rejected}, {@code
+ *     booking.payment_rejected}, {@code enrollment.payment_rejected}, {@code
+ *     live_charge.not_found}, {@code live_charge.rejected}, {@code refund.not_found}, {@code
  *     refund.rejected}, {@code dispute.not_found}, {@code membership.coupon_rejected}, {@code
  *     invoice.not_found}, {@code customer.not_found}, {@code customer.phone_taken}, {@code
  *     customer.document_taken}, {@code customer.identity_conflict}, {@code conversation.not_found},

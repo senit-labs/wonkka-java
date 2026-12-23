@@ -19,6 +19,9 @@ import com.google.gson.annotations.SerializedName;
  * @param resource The unit it takes (a court, a room), when the service is booked by unit.
  * @param startsAt A moment in UTC, in ISO 8601.
  * @param endsAt A moment in UTC, in ISO 8601.
+ * @param stayUnit What a rental by dates was booked in; null for any other booking. One of {@code
+ *     day}, {@code night}, {@code week}, {@code half_month}, {@code month}.
+ * @param stayUnits How many periods it was booked for; null for any other booking.
  * @param attendeeName Who comes, when it is not the customer who booked.
  * @param attendance Whether the customer came, as the team marked it once the time started. Null
  *     while nobody said: it is not a no-show by default. One of {@code attended}, {@code no_show}.
@@ -53,6 +56,8 @@ public record Booking(
     @SerializedName("resource") BookingResource resource,
     @SerializedName("starts_at") String startsAt,
     @SerializedName("ends_at") String endsAt,
+    @SerializedName("stay_unit") String stayUnit,
+    @SerializedName("stay_units") Long stayUnits,
     @SerializedName("customer") BookingCustomer customer,
     @SerializedName("attendee_name") String attendeeName,
     @SerializedName("attendance") String attendance,

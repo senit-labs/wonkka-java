@@ -5,7 +5,8 @@ import com.google.gson.annotations.SerializedName;
 import java.util.Objects;
 
 /**
- * @param startsAt When it starts now, in ISO 8601. The booking keeps its length.
+ * @param startsAt When it starts now, in ISO 8601. The booking keeps its length. A rental by dates
+ *     moves to that date, in the location's time zone, and keeps its hours too.
  * @param professionalId Who attends it now. Left out, the same person.
  * @param resourceId The unit it takes now. Left out, the same one.
  * @param notifyCustomer Whether the customer is told on WhatsApp. Left out, they are.
@@ -29,7 +30,10 @@ public record BookingReschedule(
 
     private Builder() {}
 
-    /** When it starts now, in ISO 8601. The booking keeps its length. */
+    /**
+     * When it starts now, in ISO 8601. The booking keeps its length. A rental by dates moves to
+     * that date, in the location's time zone, and keeps its hours too.
+     */
     public Builder startsAt(String startsAt) {
       this.startsAt = startsAt;
       return this;

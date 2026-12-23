@@ -5,7 +5,8 @@ import com.google.gson.annotations.SerializedName;
 import java.util.Objects;
 
 /**
- * The list price, in the minor unit. Required to create a service.
+ * The list price, in the minor unit. Required to create a service. With {@code rental_terms}, it is
+ * the price of one period.
  *
  * @param currency Must be the workspace's currency.
  */

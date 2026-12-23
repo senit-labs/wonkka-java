@@ -15,8 +15,14 @@ import java.util.Objects;
  * @param attendeeName Who comes, when it is not the customer who books, such as their son. The team
  *     sees the name on the booking, and the records the business asks for are that person's. The
  *     confirmation and the payment stay the customer's.
- * @param startsAt When it starts, in ISO 8601.
- * @param endsAt When it ends. Left out, the service's own duration decides.
+ * @param startsAt When it starts, in ISO 8601. For a rental by dates, any time of the date it
+ *     starts on, in the location's time zone: its hours are the rental's own.
+ * @param endsAt When it ends. Left out, the service's own duration decides. Not read when {@code
+ *     stay_units} is sent.
+ * @param stayUnits How many periods, for a rental sold that way (the service's {@code
+ *     rental_terms}). Left out, they are counted from {@code starts_at} to {@code ends_at} and,
+ *     without an end, it is the fewest the rental takes. Sent for anything else, the booking is
+ *     refused.
  * @param professionalId Who attends it. Required when the service needs a professional.
  * @param resourceId The unit it takes, for a service booked by unit. Left out, the first free one
  *     is given.
@@ -50,6 +56,7 @@ public record BookingCreate(
     @SerializedName("service_id") String serviceId,
     @SerializedName("starts_at") String startsAt,
     @SerializedName("ends_at") String endsAt,
+    @SerializedName("stay_units") Long stayUnits,
     @SerializedName("professional_id") String professionalId,
     @SerializedName("resource_id") String resourceId,
     @SerializedName("discount_code") String discountCode,
@@ -68,6 +75,7 @@ public record BookingCreate(
     private String serviceId;
     private String startsAt;
     private String endsAt;
+    private Long stayUnits;
     private String professionalId;
     private String resourceId;
     private String discountCode;
@@ -111,15 +119,31 @@ public record BookingCreate(
       return this;
     }
 
-    /** When it starts, in ISO 8601. */
+    /**
+     * When it starts, in ISO 8601. For a rental by dates, any time of the date it starts on, in the
+     * location's time zone: its hours are the rental's own.
+     */
     public Builder startsAt(String startsAt) {
       this.startsAt = startsAt;
       return this;
     }
 
-    /** When it ends. Left out, the service's own duration decides. */
+    /**
+     * When it ends. Left out, the service's own duration decides. Not read when {@code stay_units}
+     * is sent.
+     */
     public Builder endsAt(String endsAt) {
       this.endsAt = endsAt;
+      return this;
+    }
+
+    /**
+     * How many periods, for a rental sold that way (the service's {@code rental_terms}). Left out,
+     * they are counted from {@code starts_at} to {@code ends_at} and, without an end, it is the
+     * fewest the rental takes. Sent for anything else, the booking is refused.
+     */
+    public Builder stayUnits(long stayUnits) {
+      this.stayUnits = stayUnits;
       return this;
     }
 
@@ -189,6 +213,7 @@ public record BookingCreate(
           Objects.requireNonNull(serviceId, "serviceId"),
           Objects.requireNonNull(startsAt, "startsAt"),
           endsAt,
+          stayUnits,
           professionalId,
           resourceId,
           discountCode,

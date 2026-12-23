@@ -930,6 +930,18 @@ public final class Wonkka {
           "POST", "/bookings/" + Transport.pathId(id) + "/reschedule", null, body, Booking.class);
     }
 
+    /** Retrieve how long a rental can be kept. */
+    public RentalExtension retrieveRentalExtension(String id) {
+      return transport.request(
+          "GET", "/bookings/" + Transport.pathId(id) + "/extension", null, null, RentalExtension.class);
+    }
+
+    /** Extend a rental. */
+    public Booking extendRental(String id, RentalExtend body) {
+      return transport.request(
+          "POST", "/bookings/" + Transport.pathId(id) + "/extend", null, body, Booking.class);
+    }
+
     /** Mark a booking's attendance. */
     public Booking markAttendance(String id, BookingAttendance body) {
       return transport.request(

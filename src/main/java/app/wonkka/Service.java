@@ -10,14 +10,19 @@ import java.util.List;
  * @param object Always {@code service}.
  * @param externalId Your own code for the service, when it has one. Unique in the location. Use it
  *     to address the service as {@code ext:&lt;external_id&gt;}.
- * @param kind An appointment with the business, or something it rents out by the hour. One of
- *     {@code appointment}, {@code rental}.
+ * @param kind An appointment with the business, or something it rents out. One of {@code
+ *     appointment}, {@code rental}.
  * @param alternateNames Other names customers use for it; the WhatsApp assistant understands them
  *     and its search finds it by them. Up to 8, 40 characters each.
  * @param bookable Whether customers can book it now: false once it is switched off or left without
  *     a price. Lists return only bookable services; an event's data may carry one that is not.
  * @param imageUrl The service's photo, when it has one.
- * @param durationMinutes How long a booking of it lasts.
+ * @param durationMinutes How long a booking of it lasts. 1440 for a rental by dates: {@code
+ *     rental_terms} says how it is sold.
+ * @param rentalTerms Set when it is rented by dates: it is booked by dates ({@code rental_starts}
+ *     of its availability, {@code stay_units} of a booking) and not by the hour. Null for an
+ *     appointment or a rental by the hour.
+ * @param price What it costs. With {@code rental_terms}, what one period costs.
  * @param scheduledPrice The next list price the business scheduled, which a booking for that day or
  *     later already pays. Null when none is scheduled.
  * @param prepayment What the business asks ahead to hold a time of this service.
@@ -46,6 +51,7 @@ public record Service(
     @SerializedName("image_url") String imageUrl,
     @SerializedName("category") ServiceCategory category,
     @SerializedName("duration_minutes") Long durationMinutes,
+    @SerializedName("rental_terms") RentalTerms rentalTerms,
     @SerializedName("price") Money price,
     @SerializedName("scheduled_price") ServiceScheduledPrice scheduledPrice,
     @SerializedName("prepayment") ServicePrepayment prepayment,

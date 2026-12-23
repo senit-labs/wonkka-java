@@ -10,6 +10,7 @@ public final class BookingsRetrieveServiceAvailabilityParams {
   private String dateFrom;
   private String dateTo;
   private String professionalId;
+  private Long stayUnits;
 
   public BookingsRetrieveServiceAvailabilityParams() {}
 
@@ -33,12 +34,18 @@ public final class BookingsRetrieveServiceAvailabilityParams {
     return this;
   }
 
+  public BookingsRetrieveServiceAvailabilityParams stayUnits(long stayUnits) {
+    this.stayUnits = stayUnits;
+    return this;
+  }
+
   Map<String, Object> toQuery() {
     Map<String, Object> query = new LinkedHashMap<>();
     query.put("date", date);
     query.put("date_from", dateFrom);
     query.put("date_to", dateTo);
     query.put("professional_id", professionalId);
+    query.put("stay_units", stayUnits);
     return query;
   }
 }
