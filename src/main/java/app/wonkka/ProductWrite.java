@@ -18,6 +18,13 @@ import java.util.Objects;
  * @param stock Units on hand; {@code null} stops counting. Left as it is when omitted, and for
  *     products sold by date.
  * @param featured Whether the business recommends it first.
+ * @param foodLabels For food: who it suits and the allergens it contains. The list replaces the one
+ *     it had; left out, it stays. A dish that is {@code gluten_free} cannot also be {@code
+ *     contains_gluten}. Families take none: each variant has its own. One of {@code gluten_free},
+ *     {@code vegan}, {@code vegetarian}, {@code lactose_free}, {@code contains_gluten}, {@code
+ *     contains_milk}, {@code contains_egg}, {@code contains_fish}, {@code contains_shellfish},
+ *     {@code contains_peanuts}, {@code contains_nuts}, {@code contains_soy}, {@code
+ *     contains_sesame}, {@code contains_sulphites}.
  * @param active {@code false} withdraws the product: customers are no longer offered it, and its
  *     history stays. {@code true} brings it back. Withdrawing a family withdraws its variants.
  * @param kind {@code family} creates or updates a family: a name that groups variants, with no
@@ -48,6 +55,7 @@ public record ProductWrite(
     @SerializedName("stock") Long stock,
     @SerializedName("description") String description,
     @SerializedName("featured") Boolean featured,
+    @SerializedName("food_labels") List<String> foodLabels,
     @SerializedName("active") Boolean active,
     @SerializedName("kind") String kind,
     @SerializedName("components") List<ProductWriteComponentsItem> components,
@@ -70,6 +78,7 @@ public record ProductWrite(
     private Long stock;
     private String description;
     private Boolean featured;
+    private List<String> foodLabels;
     private Boolean active;
     private String kind;
     private List<ProductWriteComponentsItem> components;
@@ -133,6 +142,20 @@ public record ProductWrite(
     /** Whether the business recommends it first. */
     public Builder featured(boolean featured) {
       this.featured = featured;
+      return this;
+    }
+
+    /**
+     * For food: who it suits and the allergens it contains. The list replaces the one it had; left
+     * out, it stays. A dish that is {@code gluten_free} cannot also be {@code contains_gluten}.
+     * Families take none: each variant has its own. One of {@code gluten_free}, {@code vegan},
+     * {@code vegetarian}, {@code lactose_free}, {@code contains_gluten}, {@code contains_milk},
+     * {@code contains_egg}, {@code contains_fish}, {@code contains_shellfish}, {@code
+     * contains_peanuts}, {@code contains_nuts}, {@code contains_soy}, {@code contains_sesame},
+     * {@code contains_sulphites}.
+     */
+    public Builder foodLabels(List<String> foodLabels) {
+      this.foodLabels = foodLabels;
       return this;
     }
 
@@ -215,6 +238,7 @@ public record ProductWrite(
           stock,
           description,
           featured,
+          foodLabels,
           active,
           kind,
           components,

@@ -21,6 +21,8 @@ import java.util.List;
  * @param paymentMethods The ways an order can be paid here. {@code cash} is paid when it is picked
  *     up or delivered, never for a shipment. One of {@code online}, {@code online_transfer}, {@code
  *     bank_transfer}, {@code cash}.
+ * @param menuHours Parts of the catalog only sold at some hours, on the location's clock. A product
+ *     in several is sold during each; one in none, at any time.
  * @param intake Whether orders are being taken right now.
  */
 public record OrderSettings(
@@ -33,4 +35,5 @@ public record OrderSettings(
     @SerializedName("minimum_order") Money minimumOrder,
     @SerializedName("free_delivery_from") Money freeDeliveryFrom,
     @SerializedName("payment_methods") List<String> paymentMethods,
+    @SerializedName("menu_hours") List<OrderSettingsMenuHoursItem> menuHours,
     @SerializedName("intake") OrderSettingsIntake intake) {}

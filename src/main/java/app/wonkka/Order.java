@@ -30,6 +30,7 @@ import java.util.List;
  * @param source Where the order came from: WhatsApp, the panel ({@code dashboard}), the in-store
  *     counter, an import, this API or Wonkka itself. One of {@code whatsapp}, {@code dashboard},
  *     {@code counter}, {@code import}, {@code api}, {@code system}.
+ * @param dining Where it is eaten, for a {@code dine_in} order. Null for any other.
  * @param createdAt A moment in UTC, in ISO 8601.
  * @param updatedAt A moment in UTC, in ISO 8601.
  * @param acceptedAt When the business took the order to prepare it.
@@ -60,6 +61,7 @@ public record Order(
     @SerializedName("payment_method") String paymentMethod,
     @SerializedName("notes") String notes,
     @SerializedName("source") String source,
+    @SerializedName("dining") OrderDining dining,
     @SerializedName("created_at") String createdAt,
     @SerializedName("updated_at") String updatedAt,
     @SerializedName("confirmed_at") String confirmedAt,

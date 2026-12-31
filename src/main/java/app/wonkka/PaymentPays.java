@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName;
 
 /**
  * @param type One of {@code order}, {@code booking}, {@code enrollment}, {@code membership}, {@code
- *     work_order}.
+ *     work_order}, {@code table_reservation}.
  */
 public record PaymentPays(
     @SerializedName("type") String type,

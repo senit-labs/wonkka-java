@@ -13,9 +13,9 @@ import java.util.List;
  *     orders:read}, {@code orders:write}, {@code bookings:read}, {@code bookings:write}, {@code
  *     services:write}, {@code classes:read}, {@code classes:write}, {@code memberships:read},
  *     {@code memberships:write}, {@code work_orders:read}, {@code work_orders:write}, {@code
- *     access:read}, {@code access:write}, {@code payments:read}, {@code payments:write}, {@code
- *     refunds:write}, {@code invoices:read}, {@code events:read}, {@code webhooks:read}, {@code
- *     webhooks:write}.
+ *     dining:read}, {@code dining:write}, {@code access:read}, {@code access:write}, {@code
+ *     payments:read}, {@code payments:write}, {@code refunds:write}, {@code invoices:read}, {@code
+ *     events:read}, {@code webhooks:read}, {@code webhooks:write}.
  * @param locationId The only location the key reaches, or null when it reaches all.
  */
 public record AccountApiKey(

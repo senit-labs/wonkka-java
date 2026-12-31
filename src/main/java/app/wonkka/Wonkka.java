@@ -40,6 +40,7 @@ public final class Wonkka {
   private final AccessResource access;
   private final PaymentsResource payments;
   private final WorkOrdersResource workOrders;
+  private final DiningRoomResource diningRoom;
   private final InvoicesResource invoices;
   private final WebhooksResource webhooks;
   private final EventsResource events;
@@ -78,6 +79,7 @@ public final class Wonkka {
     this.access = new AccessResource(transport);
     this.payments = new PaymentsResource(transport);
     this.workOrders = new WorkOrdersResource(transport);
+    this.diningRoom = new DiningRoomResource(transport);
     this.invoices = new InvoicesResource(transport);
     this.webhooks = new WebhooksResource(transport);
     this.events = new EventsResource(transport);
@@ -202,6 +204,10 @@ public final class Wonkka {
 
   public WorkOrdersResource workOrders() {
     return workOrders;
+  }
+
+  public DiningRoomResource diningRoom() {
+    return diningRoom;
   }
 
   public InvoicesResource invoices() {
@@ -360,6 +366,17 @@ public final class Wonkka {
     /** List a product's stock adjustments. */
     public StockAdjustmentList listStockAdjustments(String id) {
       return listStockAdjustments(id, new ProductsListStockAdjustmentsParams());
+    }
+
+    /** Mark products as sold out or available. */
+    public ProductAvailabilityList setAvailability(ProductAvailabilityRequest body, ProductsSetAvailabilityParams params) {
+      return transport.request(
+          "POST", "/products/availability", params.toQuery(), body, ProductAvailabilityList.class);
+    }
+
+    /** Mark products as sold out or available. */
+    public ProductAvailabilityList setAvailability(ProductAvailabilityRequest body) {
+      return setAvailability(body, new ProductsSetAvailabilityParams());
     }
 
     /** Mark option answers sold out or back. */
@@ -1602,6 +1619,153 @@ public final class Wonkka {
     public WorkOrder recordPayment(String id, WorkOrderPayment body) {
       return transport.request(
           "POST", "/work-orders/" + Transport.pathId(id) + "/payments", null, body, WorkOrder.class);
+    }
+  }
+
+  /** {@code wonkka.diningRoom()}. */
+  public static final class DiningRoomResource {
+    private final Transport transport;
+
+    private DiningRoomResource(Transport transport) {
+      this.transport = transport;
+    }
+
+    /** List tables. */
+    public DiningTableList listTables(DiningRoomListTablesParams params) {
+      return transport.request(
+          "GET", "/tables", params.toQuery(), null, DiningTableList.class);
+    }
+
+    /** List tables. */
+    public DiningTableList listTables() {
+      return listTables(new DiningRoomListTablesParams());
+    }
+
+    /** Retrieve the dining room's settings. */
+    public DiningSettings retrieveDiningSettings(DiningRoomRetrieveDiningSettingsParams params) {
+      return transport.request(
+          "GET", "/dining-settings", params.toQuery(), null, DiningSettings.class);
+    }
+
+    /** Retrieve the dining room's settings. */
+    public DiningSettings retrieveDiningSettings() {
+      return retrieveDiningSettings(new DiningRoomRetrieveDiningSettingsParams());
+    }
+
+    /** List table bills. */
+    public TableBillList listTableBills(DiningRoomListTableBillsParams params) {
+      return transport.request(
+          "GET", "/table-bills", params.toQuery(), null, TableBillList.class);
+    }
+
+    /** List table bills. */
+    public TableBillList listTableBills() {
+      return listTableBills(new DiningRoomListTableBillsParams());
+    }
+
+    /** Retrieve a table bill. */
+    public TableBill retrieveTableBill(String id) {
+      return transport.request(
+          "GET", "/table-bills/" + Transport.pathId(id), null, null, TableBill.class);
+    }
+
+    /** Open a table's bill. */
+    public TableBill openTableBill(TableBillCreate body, DiningRoomOpenTableBillParams params) {
+      return transport.request(
+          "POST", "/table-bills", params.toQuery(), body, TableBill.class);
+    }
+
+    /** Open a table's bill. */
+    public TableBill openTableBill(TableBillCreate body) {
+      return openTableBill(body, new DiningRoomOpenTableBillParams());
+    }
+
+    /** Update a table bill. */
+    public TableBill updateTableBill(String id, TableBillUpdate body) {
+      return transport.request(
+          "POST", "/table-bills/" + Transport.pathId(id), null, body, TableBill.class);
+    }
+
+    /** Order for a table. */
+    public Order createTableBillOrder(String id, TableBillOrder body) {
+      return transport.request(
+          "POST", "/table-bills/" + Transport.pathId(id) + "/orders", null, body, Order.class);
+    }
+
+    /** Move a bill to another table. */
+    public TableBill moveTableBill(String id, TableBillMove body) {
+      return transport.request(
+          "POST", "/table-bills/" + Transport.pathId(id) + "/move", null, body, TableBill.class);
+    }
+
+    /** Record a table's payment. */
+    public TableBill recordTableBillPayment(String id, TableBillPayment body) {
+      return transport.request(
+          "POST", "/table-bills/" + Transport.pathId(id) + "/payments", null, body, TableBill.class);
+    }
+
+    /** Close a table's bill. */
+    public TableBill closeTableBill(String id, CloseTableBillBody body) {
+      return transport.request(
+          "POST", "/table-bills/" + Transport.pathId(id) + "/close", null, body, TableBill.class);
+    }
+
+    /** Retrieve the free times for a table. */
+    public TableAvailability retrieveTableAvailability(DiningRoomRetrieveTableAvailabilityParams params) {
+      return transport.request(
+          "GET", "/table-availability", params.toQuery(), null, TableAvailability.class);
+    }
+
+    /** List table reservations. */
+    public TableReservationList listTableReservations(DiningRoomListTableReservationsParams params) {
+      return transport.request(
+          "GET", "/table-reservations", params.toQuery(), null, TableReservationList.class);
+    }
+
+    /** List table reservations. */
+    public TableReservationList listTableReservations() {
+      return listTableReservations(new DiningRoomListTableReservationsParams());
+    }
+
+    /** Retrieve a table reservation. */
+    public TableReservation retrieveTableReservation(String id) {
+      return transport.request(
+          "GET", "/table-reservations/" + Transport.pathId(id), null, null, TableReservation.class);
+    }
+
+    /** Reserve a table. */
+    public TableReservation createTableReservation(TableReservationCreate body, DiningRoomCreateTableReservationParams params) {
+      return transport.request(
+          "POST", "/table-reservations", params.toQuery(), body, TableReservation.class);
+    }
+
+    /** Reserve a table. */
+    public TableReservation createTableReservation(TableReservationCreate body) {
+      return createTableReservation(body, new DiningRoomCreateTableReservationParams());
+    }
+
+    /** Update a table reservation. */
+    public TableReservation updateTableReservation(String id, TableReservationUpdate body) {
+      return transport.request(
+          "POST", "/table-reservations/" + Transport.pathId(id), null, body, TableReservation.class);
+    }
+
+    /** Cancel a table reservation. */
+    public TableReservation cancelTableReservation(String id, TableReservationCancel body) {
+      return transport.request(
+          "POST", "/table-reservations/" + Transport.pathId(id) + "/cancel", null, body, TableReservation.class);
+    }
+
+    /** Seat a table reservation. */
+    public TableReservation seatTableReservation(String id, TableReservationSeat body) {
+      return transport.request(
+          "POST", "/table-reservations/" + Transport.pathId(id) + "/seat", null, body, TableReservation.class);
+    }
+
+    /** Mark a table reservation as a no-show. */
+    public TableReservation markTableReservationNoShow(String id, MarkTableReservationNoShowBody body) {
+      return transport.request(
+          "POST", "/table-reservations/" + Transport.pathId(id) + "/no-show", null, body, TableReservation.class);
     }
   }
 

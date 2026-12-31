@@ -22,6 +22,8 @@ import java.util.List;
  * @param paymentMethods The ways of paying it runs for. Empty is any. One of {@code online}, {@code
  *     online_transfer}, {@code bank_transfer}, {@code cash}.
  * @param weekdays The days it runs on in the location's week, 0 being Sunday.
+ * @param hours The hours it runs at on those days, on the location's clock; null is all day. Hours
+ *     that end at or before they start go on past midnight.
  * @param exclusive When it applies, no other promotion runs on the same order.
  */
 public record Promotion(
@@ -41,4 +43,5 @@ public record Promotion(
     @SerializedName("min_subtotal") Money minSubtotal,
     @SerializedName("payment_methods") List<String> paymentMethods,
     @SerializedName("weekdays") List<Long> weekdays,
+    @SerializedName("hours") PromotionHours hours,
     @SerializedName("exclusive") boolean exclusive) {}

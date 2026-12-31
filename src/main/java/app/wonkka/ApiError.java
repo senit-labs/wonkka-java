@@ -18,14 +18,18 @@ import java.util.List;
  *     booking.rejected}, {@code booking.cannot_cancel}, {@code booking.cannot_reschedule}, {@code
  *     booking.cannot_extend}, {@code booking.attendance_rejected}, {@code professional.not_found},
  *     {@code block.not_found}, {@code block.rejected}, {@code assistant_knowledge.rejected}, {@code
- *     hours_change.not_found}, {@code hours_change.rejected}, {@code bookings.not_enabled}, {@code
- *     service.not_found}, {@code class.not_found}, {@code enrollment.not_found}, {@code
- *     gift_card.not_found}, {@code gift_card.rejected}, {@code membership.not_found}, {@code
- *     enrollment.rejected}, {@code enrollment.cannot_cancel}, {@code classes.not_enabled}, {@code
- *     membership.rejected}, {@code membership.cannot_cancel}, {@code work_orders.not_enabled},
- *     {@code work_order.not_found}, {@code work_order.rejected}, {@code work_order.stale}, {@code
- *     work_order.payment_rejected}, {@code work_order_item.not_found}, {@code
- *     work_order_stage.not_found}, {@code asset.not_found}, {@code asset.rejected}, {@code
+ *     hours_change.not_found}, {@code dining.not_enabled}, {@code table_bill.not_found}, {@code
+ *     table_bill.closed}, {@code table_bill.rejected}, {@code table_bill.order_rejected}, {@code
+ *     table_bill.payment_rejected}, {@code table_bill.cannot_close}, {@code
+ *     table_reservation.not_found}, {@code table_reservation.rejected}, {@code
+ *     table_reservation.cannot_cancel}, {@code hours_change.rejected}, {@code
+ *     bookings.not_enabled}, {@code service.not_found}, {@code class.not_found}, {@code
+ *     enrollment.not_found}, {@code gift_card.not_found}, {@code gift_card.rejected}, {@code
+ *     membership.not_found}, {@code enrollment.rejected}, {@code enrollment.cannot_cancel}, {@code
+ *     classes.not_enabled}, {@code membership.rejected}, {@code membership.cannot_cancel}, {@code
+ *     work_orders.not_enabled}, {@code work_order.not_found}, {@code work_order.rejected}, {@code
+ *     work_order.stale}, {@code work_order.payment_rejected}, {@code work_order_item.not_found},
+ *     {@code work_order_stage.not_found}, {@code asset.not_found}, {@code asset.rejected}, {@code
  *     memberships.not_enabled}, {@code membership.cannot_pause}, {@code membership.cannot_resume},
  *     {@code membership.cannot_renew}, {@code membership.schedule_rejected}, {@code
  *     membership.benefit_rejected}, {@code class.cannot_cancel}, {@code enrollment.cannot_move},

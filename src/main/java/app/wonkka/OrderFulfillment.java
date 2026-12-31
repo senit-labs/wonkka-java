@@ -4,7 +4,8 @@ package app.wonkka;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * @param mode One of {@code pickup}, {@code delivery}, {@code shipping}.
+ * @param mode How it reaches the customer; {@code dine_in} is eaten at a table of the location. One
+ *     of {@code pickup}, {@code delivery}, {@code shipping}, {@code dine_in}.
  * @param status Where the order is on its way to the customer. One of {@code pending}, {@code
  *     accepted}, {@code preparing}, {@code ready}, {@code delivering}, {@code delivered}, {@code
  *     canceled}.

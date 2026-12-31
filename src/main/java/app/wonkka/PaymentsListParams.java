@@ -18,6 +18,7 @@ public final class PaymentsListParams implements CursorParams<PaymentsListParams
   private String enrollmentId;
   private String membershipId;
   private String workOrderId;
+  private String tableReservationId;
   private String customerId;
 
   public PaymentsListParams() {}
@@ -91,6 +92,11 @@ public final class PaymentsListParams implements CursorParams<PaymentsListParams
     return this;
   }
 
+  public PaymentsListParams tableReservationId(String tableReservationId) {
+    this.tableReservationId = tableReservationId;
+    return this;
+  }
+
   public PaymentsListParams customerId(String customerId) {
     this.customerId = customerId;
     return this;
@@ -110,6 +116,7 @@ public final class PaymentsListParams implements CursorParams<PaymentsListParams
     query.put("enrollment_id", enrollmentId);
     query.put("membership_id", membershipId);
     query.put("work_order_id", workOrderId);
+    query.put("table_reservation_id", tableReservationId);
     query.put("customer_id", customerId);
     return query;
   }

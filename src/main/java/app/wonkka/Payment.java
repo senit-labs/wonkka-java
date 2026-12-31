@@ -38,8 +38,9 @@ import com.google.gson.annotations.SerializedName;
  * @param reference Wonkka's own reference for the payment, the one the provider's records carry.
  * @param externalId Your id for the payment, when your system recorded it. Use it to address the
  *     payment as {@code ext:&lt;external_id&gt;}.
- * @param pays What it pays for: an order, a booking, an enrollment, a membership or a work order,
- *     by its {@code id}. Null for a payment asked for on its own.
+ * @param pays What it pays for: an order, a booking, an enrollment, a membership, a work order or
+ *     the deposit of a table reservation, by its {@code id}. Null for a payment asked for on its
+ *     own.
  * @param invoiceId The invoice issued for it, when there is one.
  * @param checkoutUrl Where the customer pays, while the payment is {@code pending} and was asked
  *     for online. Null otherwise, and for a transfer: see {@code transfer}.

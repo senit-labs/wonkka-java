@@ -30,8 +30,17 @@ import java.util.List;
  *     later already pays. Null when none is scheduled.
  * @param components What one unit of a bundle delivers. Empty for any other product.
  * @param category The catalog category it is listed under.
+ * @param soldOut Set while the business marked it as run out, whatever its {@code stock} says:
+ *     {@code available} is 0 meanwhile. Null when it is not. One that comes back by itself sends no
+ *     event.
  * @param active Whether customers can be offered the product.
  * @param featured Whether the business recommends it first.
+ * @param foodLabels For food: who it suits, such as {@code gluten_free}, and the allergens it
+ *     contains, such as {@code contains_milk}. Empty means the business has not said, never that it
+ *     contains none. One of {@code gluten_free}, {@code vegan}, {@code vegetarian}, {@code
+ *     lactose_free}, {@code contains_gluten}, {@code contains_milk}, {@code contains_egg}, {@code
+ *     contains_fish}, {@code contains_shellfish}, {@code contains_peanuts}, {@code contains_nuts},
+ *     {@code contains_soy}, {@code contains_sesame}, {@code contains_sulphites}.
  * @param options What the business asks about each unit ordered, such as its scent or whether the
  *     customer brings a container. Send the answers picked in the order's {@code items[].answers}.
  *     Empty when it asks nothing.
@@ -57,8 +66,10 @@ public record Product(
     @SerializedName("scheduled_price") ProductScheduledPrice scheduledPrice,
     @SerializedName("components") List<ProductComponentsItem> components,
     @SerializedName("category") ProductCategory category,
+    @SerializedName("sold_out") ProductSoldOut soldOut,
     @SerializedName("active") boolean active,
     @SerializedName("featured") boolean featured,
+    @SerializedName("food_labels") List<String> foodLabels,
     @SerializedName("options") List<ProductOption> options,
     @SerializedName("created_at") String createdAt,
     @SerializedName("updated_at") String updatedAt) {}

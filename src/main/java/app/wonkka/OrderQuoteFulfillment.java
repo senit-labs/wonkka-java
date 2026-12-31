@@ -4,7 +4,7 @@ package app.wonkka;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * @param mode One of {@code pickup}, {@code delivery}, {@code shipping}.
+ * @param mode One of {@code pickup}, {@code delivery}, {@code shipping}, {@code dine_in}.
  * @param scheduledFor When the order would be for; null is as soon as possible.
  */
 public record OrderQuoteFulfillment(
