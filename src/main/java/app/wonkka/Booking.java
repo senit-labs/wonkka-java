@@ -23,6 +23,8 @@ import com.google.gson.annotations.SerializedName;
  *     day}, {@code night}, {@code week}, {@code half_month}, {@code month}.
  * @param stayUnits How many periods it was booked for; null for any other booking.
  * @param attendeeName Who comes, when it is not the customer who booked.
+ * @param visit Where the business goes, for a service it gives at the customer's address. Null when
+ *     the customer comes to the business.
  * @param attendance Whether the customer came, as the team marked it once the time started. Null
  *     while nobody said: it is not a no-show by default. One of {@code attended}, {@code no_show}.
  * @param customerConfirmedAt When the customer confirmed they are coming, from a reminder. Null
@@ -60,6 +62,7 @@ public record Booking(
     @SerializedName("stay_units") Long stayUnits,
     @SerializedName("customer") BookingCustomer customer,
     @SerializedName("attendee_name") String attendeeName,
+    @SerializedName("visit") BookingVisit visit,
     @SerializedName("attendance") String attendance,
     @SerializedName("customer_confirmed_at") String customerConfirmedAt,
     @SerializedName("deposit") Money deposit,

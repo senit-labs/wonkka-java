@@ -15,6 +15,9 @@ import java.util.Objects;
  * @param attendeeName Who comes, when it is not the customer who books, such as their son. The team
  *     sees the name on the booking, and the records the business asks for are that person's. The
  *     confirmation and the payment stay the customer's.
+ * @param visit Where the business goes. Required when the service's {@code place} is {@code
+ *     customer}, and not read for any other. The zones the business serves bind only what customers
+ *     book on their own, so check them before booking.
  * @param startsAt When it starts, in ISO 8601. For a rental by dates, any time of the date it
  *     starts on, in the location's time zone: its hours are the rental's own.
  * @param endsAt When it ends. Left out, the service's own duration decides. Not read when {@code
@@ -61,6 +64,7 @@ public record BookingCreate(
     @SerializedName("customer_id") String customerId,
     @SerializedName("attendee_name") String attendeeName,
     @SerializedName("service_id") String serviceId,
+    @SerializedName("visit") BookingCreateVisit visit,
     @SerializedName("starts_at") String startsAt,
     @SerializedName("ends_at") String endsAt,
     @SerializedName("stay_units") Long stayUnits,
@@ -81,6 +85,7 @@ public record BookingCreate(
     private String customerId;
     private String attendeeName;
     private String serviceId;
+    private BookingCreateVisit visit;
     private String startsAt;
     private String endsAt;
     private Long stayUnits;
@@ -125,6 +130,16 @@ public record BookingCreate(
 
     public Builder serviceId(String serviceId) {
       this.serviceId = serviceId;
+      return this;
+    }
+
+    /**
+     * Where the business goes. Required when the service's {@code place} is {@code customer}, and
+     * not read for any other. The zones the business serves bind only what customers book on their
+     * own, so check them before booking.
+     */
+    public Builder visit(BookingCreateVisit visit) {
+      this.visit = visit;
       return this;
     }
 
@@ -235,6 +250,7 @@ public record BookingCreate(
           Objects.requireNonNull(customerId, "customerId"),
           attendeeName,
           Objects.requireNonNull(serviceId, "serviceId"),
+          visit,
           Objects.requireNonNull(startsAt, "startsAt"),
           endsAt,
           stayUnits,

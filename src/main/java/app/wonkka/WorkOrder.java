@@ -14,7 +14,7 @@ import java.util.List;
  * @param stage The board column it is in.
  * @param revision Goes up by one on every stage move. Send it to {@code POST
  *     /work-orders/{id}/move} so a move never overwrites a newer one.
- * @param bookingId The drop-off booking, when there was one.
+ * @param bookingId The booking it came with: the drop-off, or the visit to the customer.
  * @param reading The asset's reading at this visit.
  * @param problem What the customer said is wrong.
  * @param promisedAt When the business promised it would be ready.
